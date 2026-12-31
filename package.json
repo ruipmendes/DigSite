@@ -2,6 +2,8 @@
   "name": "digsite",
   "version": "0.1.0",
   "description": "A themeable Twitch/Kick chat game engine. Ships with the Digging theme pack.",
+  "author": "Rui Mendes",
+  "license": "MIT",
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {

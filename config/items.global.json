@@ -1,0 +1,10 @@
+{
+  "_comment": "Cross-theme treasures. These can drop in ANY theme, for a rarity that theme's current tier offers (so depth scaling still applies). Rarity ids must match the theme's rarities.",
+  "items": [
+    { "name": "Lost Coin Pouch",   "rarity": "common",   "emoji": "💰", "value": 12 },
+    { "name": "Four-Leaf Clover",  "rarity": "uncommon", "emoji": "🍀", "value": 30 },
+    { "name": "Wandering Gem",     "rarity": "rare",     "emoji": "💎", "value": 130 },
+    { "name": "Golden Idol",       "rarity": "epic",     "emoji": "🏆", "value": 420 },
+    { "name": "Cosmic Relic",      "rarity": "mythic",   "emoji": "🌌", "value": 2200 }
+  ]
+}

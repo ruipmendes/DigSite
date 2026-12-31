@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digsite · Backoffice</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header>
+    <span class="mark" data-mark></span>
+    <div>
+      <h1>Digsite <span class="sep">/</span> Backoffice</h1>
+      <p class="sub">Local control panel · <code>127.0.0.1</code> only — never expose this</p>
+    </div>
+  </header>
+
+  <div id="flash" class="flash" hidden></div>
+
+  <main>
+    <!-- TWITCH -->
+    <section class="card" data-platform="twitch">
+      <div class="card-head"><h2><span data-icon="plug"></span> Twitch</h2><span class="badge" data-badge>…</span></div>
+      <p class="desc">Connect with <b>your own</b> Twitch app via official OAuth. Secret and tokens stay on this machine.</p>
+      <details>
+        <summary>First time? Create your Twitch app</summary>
+        <ol>
+          <li>Open <a href="https://dev.twitch.tv/console/apps" target="_blank" rel="noreferrer">dev.twitch.tv/console/apps</a> and register an app</li>
+          <li>Category <i>Chat Bot</i>, Client Type <b>Confidential</b></li>
+          <li>OAuth Redirect URL, exactly: <span class="copyrow"><code data-redirect>—</code><button class="mini" data-copy>copy</button></span></li>
+          <li>Copy the Client ID, generate a Secret, paste below, Save, Connect</li>
+        </ol>
+        <p class="tip">To post as a separate bot account, log into it on Twitch before you connect</p>
+      </details>
+      <div class="field"><label>Channel <small>(twitch.tv/<b>name</b>)</small></label><input data-channel placeholder="your_channel_name" autocomplete="off" /></div>
+      <div class="field"><label>Client ID</label><input data-clientid placeholder="…" autocomplete="off" /></div>
+      <div class="field"><label>Client secret</label><input data-clientsecret type="password" placeholder="(hidden)" autocomplete="off" /></div>
+      <div class="actions">
+        <button class="btn" data-save>Save</button>
+        <button class="btn primary" data-connect>Connect Twitch</button>
+        <button class="btn ghost" data-disconnect hidden>Disconnect</button>
+      </div>
+    </section>
+
+    <!-- KICK -->
+    <section class="card" data-platform="kick">
+      <div class="card-head"><h2><span data-icon="plug"></span> Kick</h2><span class="badge" data-badge>…</span></div>
+      <p class="desc">
+        Reads chat over Kick's live socket (no tunnel needed) and replies via your <b>own</b> Kick app (official OAuth).
+        <br><small class="warn">Note: the chat-read path is unofficial and can break if Kick changes it</small>
+      </p>
+      <details>
+        <summary>First time? Create your Kick app</summary>
+        <ol>
+          <li>On Kick: account <b>Settings → Developer</b>, create an app (needs 2FA on)</li>
+          <li>Redirect URL, exactly: <span class="copyrow"><code data-redirect>—</code><button class="mini" data-copy>copy</button></span></li>
+          <li>Copy the Client ID and Secret, paste below, Save, Connect. Authorize the account that should post</li>
+        </ol>
+        <p class="tip">If the chatroom id can't auto-resolve, paste it in the optional field below</p>
+      </details>
+      <div class="field"><label>Channel <small>(kick.com/<b>name</b>)</small></label><input data-channel placeholder="your_channel_name" autocomplete="off" /></div>
+      <div class="field"><label>Chatroom id <small>(optional — auto-resolved if blank)</small></label><input data-chatroomid placeholder="(auto)" autocomplete="off" /></div>
+      <div class="field"><label>Client ID</label><input data-clientid placeholder="…" autocomplete="off" /></div>
+      <div class="field"><label>Client secret</label><input data-clientsecret type="password" placeholder="(hidden)" autocomplete="off" /></div>
+      <div class="actions">
+        <button class="btn" data-save>Save</button>
+        <button class="btn primary" data-connect>Connect Kick</button>
+        <button class="btn ghost" data-disconnect hidden>Disconnect</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2><span data-icon="palette"></span> Themes</h2></div>
+      <p class="desc">Pick the active theme, create new ones, and edit loot, rarities and messages — no JSON editing.</p>
+      <div class="actions"><a class="btn primary" href="/themes">Manage themes</a></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2><span data-icon="chart"></span> Dashboard</h2></div>
+      <p class="desc">Leaderboards (global and per-theme), most active chatters, biggest finds, economy stats.</p>
+      <div class="actions"><a class="btn primary" href="/dashboard">Open dashboard</a></div>
+    </section>
+  </main>
+
+  <script src="ui.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digsite · Themes</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header>
+    <span class="mark" data-mark></span>
+    <div>
+      <h1>Digsite <span class="sep">/</span> Themes</h1>
+      <p class="sub"><a href="/">Backoffice</a> · pick, create and edit theme packs · switching applies on restart</p>
+    </div>
+  </header>
+  <div id="flash" class="flash" hidden></div>
+  <main>
+    <section id="list"><p class="desc">loading…</p></section>
+    <section class="card">
+      <h2><span data-icon="plus"></span> New theme</h2>
+      <p class="desc">Start from an existing theme (clone it), then edit the copy.</p>
+      <div class="meta-grid">
+        <label>Clone from<select id="from"></select></label>
+        <label>New id <small>(lowercase, no spaces)</small><input id="newid" placeholder="e.g. space" autocomplete="off" /></label>
+        <label>Display name<input id="newname" placeholder="e.g. Space Exploration" autocomplete="off" /></label>
+      </div>
+      <div class="actions"><button id="create" class="btn primary">Create theme</button></div>
+    </section>
+  </main>
+  <script src="ui.js"></script>
+  <script src="themes.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+node_modules/
+
+# local settings + secrets (never commit)
+.env
+
+# runtime state (DB, OAuth tokens, active theme) — recreated on run
+data/
+
+# uploaded item images (user content)
+config/item-images/
+
+# editor backups / temp files
+*.bak
+*.tmp

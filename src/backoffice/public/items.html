@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digsite · Theme Editor</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header>
+    <span class="mark" data-mark></span>
+    <div>
+      <h1>Digsite <span class="sep">/</span> Theme editor</h1>
+      <p class="sub"><a href="/themes">Themes</a> · edits apply on the next app start</p>
+    </div>
+  </header>
+
+  <div id="flash" class="flash" hidden></div>
+  <main id="editor"><p class="desc">loading…</p></main>
+
+  <div class="savebar">
+    <button id="save" class="btn primary">Save</button>
+    <span class="note">Writes the theme file and <code>items.global.json</code> (keeps a <code>.bak</code>). Restart to apply</span>
+  </div>
+
+  <script src="ui.js"></script>
+  <script src="items.js"></script>
+</body>
+</html>

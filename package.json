@@ -1,0 +1,17 @@
+{
+  "name": "digsite",
+  "version": "0.1.0",
+  "description": "A themeable Twitch/Kick chat game engine. Ships with the Digging theme pack.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "sim": "node --env-file-if-exists=.env src/index.js --adapter=simulator",
+    "live": "node --env-file-if-exists=.env src/index.js --adapter=twitch"
+  },
+  "dependencies": {
+    "tmi.js": "^1.8.5",
+    "ws": "^8.18.3"
+  }
+}

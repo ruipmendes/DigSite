@@ -1,0 +1,154 @@
+{
+  "id": "dig",
+  "displayName": "Digsite",
+  "unit": "m",
+  "cooldownSeconds": 20,
+  "mechanics": {
+    "digReach": { "min": 5, "max": 11 },
+    "caveIn": { "depthLossPct": 0.3 }
+  },
+  "leveling": {
+    "xpCurve": { "xpBase": 60, "xpExponent": 2.0 },
+    "presenceXp": 1,
+    "presenceCooldownSeconds": 30,
+    "luckPerLevel": 0.01,
+    "luckMax": 0.5
+  },
+  "session": {
+    "command": "!newsession",
+    "gapHours": 3,
+    "resetDepth": true,
+    "resetTools": true
+  },
+  "shop": {
+    "commands": { "shop": "!shop", "buy": "!buy" },
+    "config": { "luckCombinedMax": 0.75, "hazardReductionMax": 0.85 },
+    "upgrades": [
+      {
+        "id": "reach", "name": "Dig Power", "emoji": "⛏️",
+        "desc": "+{perLevel}m reach per dig", "effect": "reach",
+        "perLevel": 3, "maxLevel": 8, "baseCost": 50, "costGrowth": 2.0,
+        "levelNames": ["Bare Hands", "Shovel", "Spade", "Pickaxe", "Hand Drill", "Jackhammer", "Auger", "Power Drill", "Excavator"]
+      },
+      {
+        "id": "reinforce", "name": "Support Beams", "emoji": "🪵",
+        "desc": "-{perLevelPct}% cave-in risk", "effect": "hazardReduction",
+        "perLevel": 0.12, "maxLevel": 6, "baseCost": 100, "costGrowth": 2.1
+      },
+      {
+        "id": "charm", "name": "Lucky Charm", "emoji": "🍀",
+        "desc": "+{perLevelPct}% luck", "effect": "luck",
+        "perLevel": 0.03, "maxLevel": 5, "baseCost": 150, "costGrowth": 2.3
+      },
+      {
+        "id": "loupe", "name": "Appraiser's Loupe", "emoji": "🔍",
+        "desc": "+{perLevelPct}% find value", "effect": "value",
+        "perLevel": 0.1, "maxLevel": 5, "baseCost": 130, "costGrowth": 2.2
+      }
+    ]
+  },
+  "command": "!dig",
+  "commands": { "bag": "!bag", "top": "!top" },
+  "rarities": [
+    { "id": "junk",     "label": "Junk",     "color": "#8a8a8a", "weight": 50 },
+    { "id": "common",   "label": "Common",   "color": "#7bc86c", "weight": 28 },
+    { "id": "uncommon", "label": "Uncommon", "color": "#4aa3ff", "weight": 14 },
+    { "id": "rare",     "label": "Rare",     "color": "#a855f7", "weight": 6 },
+    { "id": "epic",     "label": "Epic",     "color": "#f59e0b", "weight": 1.8 },
+    { "id": "mythic",   "label": "Mythic",   "color": "#ff3d7f", "weight": 0.2 }
+  ],
+  "depths": [
+    {
+      "id": "topsoil",
+      "name": "Topsoil",
+      "minDepth": 0,
+      "minLevel": 1,
+      "hazard": 0,
+      "items": [
+        { "name": "Clump of Dirt",      "rarity": "junk",     "emoji": "🟤", "value": 1 },
+        { "name": "Rusty Nail",         "rarity": "junk",     "emoji": "🔩", "value": 1 },
+        { "name": "Wriggling Earthworm","rarity": "junk",     "emoji": "🪱", "value": 2 },
+        { "name": "River Pebble",       "rarity": "common",   "emoji": "🪨", "value": 5 },
+        { "name": "Clay Shard",         "rarity": "common",   "emoji": "🧱", "value": 6 },
+        { "name": "Tarnished Penny",    "rarity": "common",   "emoji": "🪙", "value": 8 },
+        { "name": "Flint Arrowhead",    "rarity": "uncommon", "emoji": "🏹", "value": 18 },
+        { "name": "Pottery Fragment",   "rarity": "uncommon", "emoji": "🏺", "value": 24 },
+        { "name": "Trilobite Fossil",   "rarity": "rare",     "emoji": "🦴", "value": 60 },
+        { "name": "Silver Locket",      "rarity": "rare",     "emoji": "📿", "value": 75 }
+      ]
+    },
+    {
+      "id": "clay",
+      "name": "Clay & Roots",
+      "minDepth": 60,
+      "minLevel": 2,
+      "hazard": 0.06,
+      "items": [
+        { "name": "Tangled Root",       "rarity": "common",   "emoji": "🌱", "value": 12 },
+        { "name": "Clay Tablet",        "rarity": "common",   "emoji": "📃", "value": 15 },
+        { "name": "Chunk of Amber",     "rarity": "uncommon", "emoji": "🟡", "value": 32 },
+        { "name": "Bronze Buckle",      "rarity": "uncommon", "emoji": "🟫", "value": 38 },
+        { "name": "Fossilized Egg",     "rarity": "rare",     "emoji": "🥚", "value": 95 },
+        { "name": "Jade Bead",          "rarity": "rare",     "emoji": "🟢", "value": 115 },
+        { "name": "Dinosaur Tooth",     "rarity": "epic",     "emoji": "🦷", "value": 210 },
+        { "name": "Gold Nugget",        "rarity": "epic",     "emoji": "🟨", "value": 270 }
+      ]
+    },
+    {
+      "id": "bedrock",
+      "name": "Bedrock",
+      "minDepth": 180,
+      "minLevel": 5,
+      "hazard": 0.12,
+      "items": [
+        { "name": "Iron Ore",           "rarity": "uncommon", "emoji": "⛓️", "value": 48 },
+        { "name": "Quartz Vein",        "rarity": "uncommon", "emoji": "⬜", "value": 58 },
+        { "name": "Glittering Geode",   "rarity": "rare",     "emoji": "🔮", "value": 150 },
+        { "name": "Silver Vein",        "rarity": "rare",     "emoji": "🥈", "value": 180 },
+        { "name": "Raw Emerald",        "rarity": "epic",     "emoji": "💚", "value": 330 },
+        { "name": "Raw Sapphire",       "rarity": "epic",     "emoji": "🔷", "value": 390 }
+      ]
+    },
+    {
+      "id": "caverns",
+      "name": "The Caverns",
+      "minDepth": 400,
+      "minLevel": 9,
+      "hazard": 0.2,
+      "items": [
+        { "name": "Cave Pearl",         "rarity": "rare",     "emoji": "🫧", "value": 230 },
+        { "name": "Crystal Cluster",    "rarity": "rare",     "emoji": "💠", "value": 270 },
+        { "name": "Cut Ruby",           "rarity": "epic",     "emoji": "🔴", "value": 500 },
+        { "name": "Ancient Idol",       "rarity": "epic",     "emoji": "🗿", "value": 580 },
+        { "name": "Dragon Egg",         "rarity": "mythic",   "emoji": "🐉", "value": 1300 },
+        { "name": "Sealed Vault",       "rarity": "mythic",   "emoji": "🧰", "value": 1600 }
+      ]
+    },
+    {
+      "id": "magma",
+      "name": "Magma Fringe",
+      "minDepth": 750,
+      "minLevel": 14,
+      "hazard": 0.3,
+      "items": [
+        { "name": "Obsidian Shard",     "rarity": "epic",     "emoji": "⬛", "value": 720 },
+        { "name": "Firestone",          "rarity": "epic",     "emoji": "🔥", "value": 850 },
+        { "name": "Meteorite Core",     "rarity": "mythic",   "emoji": "☄️", "value": 2300 },
+        { "name": "Heart of the Earth", "rarity": "mythic",   "emoji": "💎", "value": 3000 }
+      ]
+    }
+  ],
+  "flavor": {
+    "found": "{user} dug to {depth}{unit} ({tier}) and unearthed {emoji} {item} — {rarity}! (+{value} 🪙 → {currency})",
+    "breakthrough": "⛏️💥 {user} broke through into {tier} at {depth}{unit}! Unearthed {emoji} {item} — {rarity}! (+{value} 🪙 → {currency})",
+    "caveIn": "💥 CAVE-IN! {user}'s shaft collapsed — tumbled back from {from}{unit} to {to}{unit}. No loot this time.",
+    "cooldown": "⛏️ {user}, your shovel's still cooling down — {remaining}s to go.",
+    "levelUp": "🎉 {user} is now Chatter Level {level}!",
+    "unlock": "🎉 {user} hit Chatter Level {level} — {tier} is now within digging reach!",
+    "buyOk": "✅ {user} upgraded {emoji} {name} → Lv {level}{tool}! (-{cost} 🪙, {currency} left)",
+    "buyPoor": "💸 {user}, {emoji} {name} costs {cost} 🪙 — you have {have}.",
+    "buyMaxed": "⛏️ {user}, {emoji} {name} is already maxed ({level}/{maxLevel}).",
+    "buyUnknown": "❓ {user}, no such upgrade. Type {shopCmd} to see what's available.",
+    "newSession": "🔄 New dig session! Shafts reset to the surface and tools cleared — your 🪙 balance and Chatter Level carry over. Gear up and dig!"
+  }
+}

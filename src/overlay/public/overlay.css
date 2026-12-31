@@ -1,0 +1,234 @@
+:root {
+  --card-bg: rgba(20, 16, 12, 0.92);
+  --dirt: #6b4a2b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: transparent;           /* OBS browser source = transparent */
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+}
+
+#stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6vh;                /* move the whole feed: e.g. top: 6vh for an upper feed */
+  display: flex;
+  flex-direction: column;     /* newest on top, oldest toward the bottom */
+  align-items: center;        /* set to flex-end for a right-side feed */
+  gap: 12px;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+#status {
+  position: fixed;
+  left: 10px;
+  bottom: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.3px;
+}
+
+/* ---------- Dig card ---------- */
+.card {
+  position: relative;
+  min-width: 320px;
+  max-width: 440px;
+  padding: 20px 26px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 2px solid var(--rarity, #888);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5),
+              0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  transform: translateY(12px) scale(0.96);
+  opacity: 0;
+  animation: popIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+
+.card .row { display: flex; align-items: center; gap: 18px; }
+
+.card.leaving, .pill.leaving { animation: cardOut 0.45s ease-in forwards; }
+
+/* breakthrough banner + card accent */
+.card .banner {
+  margin: -6px -10px 12px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--rarity, #888);
+  color: #1a1206;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.card.breakthrough {
+  box-shadow: 0 10px 50px var(--rarity),
+              0 0 70px -8px var(--rarity),
+              0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+/* cave-in: danger-themed card */
+.card.cavein {
+  --rarity: #e2572b;
+  border-color: #e2572b;
+  background: rgba(40, 18, 12, 0.94);
+  box-shadow: 0 10px 50px rgba(226, 87, 43, 0.5),
+              0 0 60px -12px rgba(226, 87, 43, 0.6);
+  animation: popIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards,
+             shake 0.5s ease 0.4s 3;
+}
+.card.cavein .item { color: #ff7a4d; }
+.card.cavein .rarity { color: #ff7a4d; }
+
+/* chatter-level gate hint + level-up glow */
+.card .gate {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #ffce6a;
+  opacity: 0.9;
+}
+.card .gate.unlocked { color: #8fe3a2; }
+.card.levelup {
+  box-shadow: 0 10px 50px rgba(123, 200, 108, 0.45),
+              0 0 60px -12px rgba(123, 200, 108, 0.6),
+              0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+/* shop purchase toast */
+.card.purchase {
+  --rarity: #38bdf8;
+  border-color: #38bdf8;
+  box-shadow: 0 10px 50px rgba(56, 189, 248, 0.4),
+              0 0 60px -14px rgba(56, 189, 248, 0.55);
+}
+.card.purchase .item { color: #7dd3fc; }
+.card.purchase .rarity { color: #7dd3fc; }
+
+/* new-session banner */
+.card.session {
+  --rarity: #c084fc;
+  border-color: #c084fc;
+  box-shadow: 0 10px 50px rgba(192, 132, 252, 0.4),
+              0 0 60px -14px rgba(192, 132, 252, 0.55);
+}
+.card.session .item { color: #d8b4fe; }
+
+/* ---------- Hybrid mode: spotlight zone + bottom ticker ---------- */
+#ticker { display: none; }
+
+body.mode-hybrid #stage {
+  bottom: auto;
+  top: 12vh;                 /* rare+ finds spotlight in the upper-center */
+}
+
+body.mode-hybrid #ticker {
+  display: flex;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3vh;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(20, 16, 12, 0.85);
+  border: 1px solid var(--rarity, #555);
+  font-size: 14px;
+  color: #fff;
+  transform: translateY(6px) scale(0.96);
+  opacity: 0;
+  animation: popIn 0.3s ease forwards;
+}
+.pill .pe { font-size: 16px; line-height: 1; }
+.pill .pu { color: rgba(255, 255, 255, 0.82); }
+
+.card .emoji {
+  font-size: 56px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+  animation: pop 0.6s ease 0.1s both;
+}
+
+.card .emoji .item-img { width: 56px; height: 56px; object-fit: contain; display: block; }
+.pill .item-img { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; }
+.card .text { display: flex; flex-direction: column; gap: 4px; }
+.card .who  { font-size: 14px; color: rgba(255, 255, 255, 0.6); }
+.card .who b { color: #fff; }
+.card .item { font-size: 24px; font-weight: 700; }
+.card .meta { font-size: 14px; display: flex; gap: 10px; align-items: center; }
+.card .rarity {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--rarity, #888);
+}
+.card .depth { color: rgba(255, 255, 255, 0.55); }
+.card .value { margin-left: auto; font-weight: 700; color: #ffd76a; }
+.card .total {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.3px;
+}
+
+/* big finds get a glow + a shake */
+.card.big {
+  box-shadow: 0 10px 50px var(--rarity),
+              0 0 60px -10px var(--rarity),
+              0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  animation: popIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards,
+             shake 0.5s ease 0.45s 2;
+}
+
+/* dirt burst behind the card */
+.burst { position: absolute; left: 50%; bottom: 8vh; pointer-events: none; }
+.clod {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 40% 60% 55% 45%;
+  background: var(--dirt);
+  animation: fly 0.8s ease-out forwards;
+}
+
+@keyframes popIn {
+  from { transform: translateY(12px) scale(0.96); opacity: 0; }
+  to   { transform: translateY(0) scale(1);       opacity: 1; }
+}
+@keyframes cardOut {
+  from { transform: translateY(0) scale(1);       opacity: 1; }
+  to   { transform: translateY(-8px) scale(0.95); opacity: 0; }
+}
+@keyframes pop {
+  0%   { transform: scale(0.2) rotate(-15deg); }
+  70%  { transform: scale(1.25) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes shake {
+  0%, 100% { margin-left: 0; }
+  25% { margin-left: -8px; }
+  75% { margin-left: 8px; }
+}
+@keyframes fly {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to   { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; }
+}

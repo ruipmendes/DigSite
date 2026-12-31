@@ -1,0 +1,134 @@
+{
+  "id": "fishing",
+  "displayName": "Fishing",
+  "unit": "m",
+  "cooldownSeconds": 20,
+  "command": "!cast",
+  "commands": { "bag": "!bag", "top": "!top" },
+  "mechanics": {
+    "digReach": { "min": 5, "max": 11 },
+    "caveIn": { "depthLossPct": 0.3 }
+  },
+  "leveling": {
+    "xpCurve": { "xpBase": 60, "xpExponent": 2.0 },
+    "presenceXp": 1,
+    "presenceCooldownSeconds": 30,
+    "luckPerLevel": 0.01,
+    "luckMax": 0.5
+  },
+  "session": {
+    "command": "!newsession",
+    "gapHours": 3,
+    "resetDepth": true,
+    "resetTools": true
+  },
+  "shop": {
+    "commands": { "shop": "!shop", "buy": "!buy" },
+    "config": { "luckCombinedMax": 0.75, "hazardReductionMax": 0.85 },
+    "upgrades": [
+      {
+        "id": "reach", "name": "Casting Range", "emoji": "🎣",
+        "desc": "+{perLevel}m line per cast", "effect": "reach",
+        "perLevel": 3, "maxLevel": 8, "baseCost": 50, "costGrowth": 2.0,
+        "levelNames": ["Hand Line", "Bamboo Rod", "Spinning Rod", "Baitcaster", "Deep-Sea Rod", "Trawler Rig", "Charter Reel", "Harpoon Gun", "Deep Drone"]
+      },
+      {
+        "id": "reinforce", "name": "Reinforced Line", "emoji": "🧵",
+        "desc": "-{perLevelPct}% line-snap risk", "effect": "hazardReduction",
+        "perLevel": 0.12, "maxLevel": 6, "baseCost": 100, "costGrowth": 2.1
+      },
+      {
+        "id": "charm", "name": "Lucky Lure", "emoji": "🪝",
+        "desc": "+{perLevelPct}% luck", "effect": "luck",
+        "perLevel": 0.03, "maxLevel": 5, "baseCost": 150, "costGrowth": 2.3
+      },
+      {
+        "id": "loupe", "name": "Fishmonger's Eye", "emoji": "🔍",
+        "desc": "+{perLevelPct}% catch value", "effect": "value",
+        "perLevel": 0.1, "maxLevel": 5, "baseCost": 130, "costGrowth": 2.2
+      }
+    ]
+  },
+  "rarities": [
+    { "id": "junk",     "label": "Junk",     "color": "#8a8a8a", "weight": 50 },
+    { "id": "common",   "label": "Common",   "color": "#7bc86c", "weight": 28 },
+    { "id": "uncommon", "label": "Uncommon", "color": "#4aa3ff", "weight": 14 },
+    { "id": "rare",     "label": "Rare",     "color": "#a855f7", "weight": 6 },
+    { "id": "epic",     "label": "Epic",     "color": "#f59e0b", "weight": 1.8 },
+    { "id": "mythic",   "label": "Mythic",   "color": "#ff3d7f", "weight": 0.2 }
+  ],
+  "depths": [
+    {
+      "id": "shallows", "name": "The Shallows", "minDepth": 0, "minLevel": 1, "hazard": 0,
+      "items": [
+        { "name": "Old Boot",          "rarity": "junk",     "emoji": "🥾", "value": 1 },
+        { "name": "Rusty Tin Can",     "rarity": "junk",     "emoji": "🥫", "value": 1 },
+        { "name": "Tangled Seaweed",   "rarity": "junk",     "emoji": "🌿", "value": 2 },
+        { "name": "Sardine",           "rarity": "common",   "emoji": "🐟", "value": 5 },
+        { "name": "Perch",             "rarity": "common",   "emoji": "🐠", "value": 6 },
+        { "name": "River Minnow",      "rarity": "common",   "emoji": "🐡", "value": 8 },
+        { "name": "Mackerel",          "rarity": "uncommon", "emoji": "🐟", "value": 18 },
+        { "name": "Spotted Sea Snail", "rarity": "uncommon", "emoji": "🐚", "value": 24 },
+        { "name": "Rainbow Trout",     "rarity": "rare",     "emoji": "🌈", "value": 60 },
+        { "name": "Message in a Bottle","rarity": "rare",    "emoji": "🍾", "value": 75 }
+      ]
+    },
+    {
+      "id": "kelp", "name": "The Kelp Forest", "minDepth": 60, "minLevel": 2, "hazard": 0.06,
+      "items": [
+        { "name": "Herring",           "rarity": "common",   "emoji": "🐟", "value": 12 },
+        { "name": "Kelp Bass",         "rarity": "common",   "emoji": "🐠", "value": 15 },
+        { "name": "Snapping Crab",     "rarity": "uncommon", "emoji": "🦀", "value": 32 },
+        { "name": "Reef Squid",        "rarity": "uncommon", "emoji": "🦑", "value": 38 },
+        { "name": "Pufferfish",        "rarity": "rare",     "emoji": "🐡", "value": 95 },
+        { "name": "Sea Turtle",        "rarity": "rare",     "emoji": "🐢", "value": 115 },
+        { "name": "Swordfish",         "rarity": "epic",     "emoji": "🗡️", "value": 210 },
+        { "name": "Golden Carp",       "rarity": "epic",     "emoji": "🥇", "value": 270 }
+      ]
+    },
+    {
+      "id": "reef", "name": "The Reef", "minDepth": 180, "minLevel": 5, "hazard": 0.12,
+      "items": [
+        { "name": "Clownfish",         "rarity": "uncommon", "emoji": "🐠", "value": 48 },
+        { "name": "Starfish",          "rarity": "uncommon", "emoji": "⭐", "value": 58 },
+        { "name": "Spiny Lobster",     "rarity": "rare",     "emoji": "🦞", "value": 150 },
+        { "name": "Reef Octopus",      "rarity": "rare",     "emoji": "🐙", "value": 180 },
+        { "name": "Manta Ray",         "rarity": "epic",     "emoji": "🐟", "value": 330 },
+        { "name": "Pearl Oyster",      "rarity": "epic",     "emoji": "🦪", "value": 390 }
+      ]
+    },
+    {
+      "id": "deep", "name": "Deep Water", "minDepth": 400, "minLevel": 9, "hazard": 0.2,
+      "items": [
+        { "name": "Anglerfish",        "rarity": "rare",     "emoji": "🎣", "value": 230 },
+        { "name": "Moray Eel",         "rarity": "rare",     "emoji": "🐍", "value": 270 },
+        { "name": "Giant Tuna",        "rarity": "epic",     "emoji": "🐟", "value": 500 },
+        { "name": "Sunken Chest",      "rarity": "epic",     "emoji": "🧰", "value": 580 },
+        { "name": "Great White Shark", "rarity": "mythic",   "emoji": "🦈", "value": 1300 },
+        { "name": "Mermaid's Comb",    "rarity": "mythic",   "emoji": "🧜", "value": 1600 }
+      ]
+    },
+    {
+      "id": "trench", "name": "The Trench", "minDepth": 750, "minLevel": 14, "hazard": 0.3,
+      "items": [
+        { "name": "Giant Squid",       "rarity": "epic",     "emoji": "🦑", "value": 720 },
+        { "name": "Abyssal Lanternfish","rarity": "epic",    "emoji": "🏮", "value": 850 },
+        { "name": "The Kraken",        "rarity": "mythic",   "emoji": "🐙", "value": 2300 },
+        { "name": "Leviathan",         "rarity": "mythic",   "emoji": "🐉", "value": 3000 }
+      ]
+    }
+  ],
+  "flavor": {
+    "found": "{user} cast {depth}{unit} out and reeled in {emoji} {item} — {rarity}! (+{value} 🪙 → {currency})",
+    "breakthrough": "🎣💥 {user} reached {tier} at {depth}{unit}! Reeled in {emoji} {item} — {rarity}! (+{value} 🪙 → {currency})",
+    "caveIn": "💥 SNAP! {user}'s line broke — the catch got away, dragged back from {from}{unit} to {to}{unit}.",
+    "cooldown": "🎣 {user}, your line's still out — {remaining}s before you can cast again.",
+    "levelUp": "🎉 {user} is now Angler Level {level}!",
+    "unlock": "🎉 {user} hit Angler Level {level} — {tier} is now within casting reach!",
+    "buyOk": "✅ {user} upgraded {emoji} {name} → Lv {level}{tool}! (-{cost} 🪙, {currency} left)",
+    "buyPoor": "💸 {user}, {emoji} {name} costs {cost} 🪙 — you have {have}.",
+    "buyMaxed": "🎣 {user}, {emoji} {name} is already maxed ({level}/{maxLevel}).",
+    "buyUnknown": "❓ {user}, no such upgrade. Type {shopCmd} to see what's available.",
+    "newSession": "🔄 New fishing trip! Lines reset and gear cleared — your 🪙 balance and Angler Level carry over. Cast away!"
+  }
+}

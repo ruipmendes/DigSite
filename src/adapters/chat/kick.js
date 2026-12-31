@@ -7,7 +7,10 @@ import { sendChat, parseKickChatFrame, negotiateRealtime } from '../../connectio
 // the app key periodically (last seen 2026-10-13), so we fetch the current key +
 // cluster from Kick's realtime negotiation endpoint at startup AND re-negotiate if
 // Pusher rejects the key (error 4001/4003). These are the offline fallbacks.
-const DEFAULT_APP_KEY = '34bf7a0ff419a2a775b9';
+// NOTE: this is Kick's PUBLIC client-side app key — Pusher keys are public by
+// design (they identify the app to the browser), NOT a secret/credential. Kick
+// ships this same value in its own frontend JS.
+const DEFAULT_APP_KEY = '34bf7a0ff419a2a775b9'; // public Kick Pusher key, not a secret
 const DEFAULT_CLUSTER = 'us2';
 const pusherUrl = (key, cluster) => `wss://ws-${cluster}.pusher.com/app/${key}?protocol=7&client=js&version=8.4.0&flavour=web`;
 

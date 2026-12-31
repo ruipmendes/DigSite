@@ -1,0 +1,11 @@
+version: 2
+
+secret:
+  ignored-matches:
+    # Kick's PUBLIC client-side Pusher app key. Pusher app keys are public by
+    # design (they identify the app to the browser), NOT a credential — Kick ships
+    # this same value in its own frontend JS. The app also fetches the current key
+    # live from Kick's realtime endpoint at startup; the hardcoded value in
+    # src/adapters/chat/kick.js is only an offline fallback.
+    - name: Kick public Pusher app key
+      match: 34bf7a0ff419a2a775b9

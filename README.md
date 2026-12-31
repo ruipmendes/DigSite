@@ -215,6 +215,4 @@ deeper, charms + loupe raise the payoff. Purchases fire a chat reply and an over
 
 If Digsite adds something to your stream, you can toss a coin in the tip jar:
 
-<a href="https://ko-fi.com/skullbizarre" target="_blank">
-  <img width="143" height="36" alt="Support me on Ko-fi" src="https://github.com/user-attachments/assets/0d3dad1e-1ca3-49ce-a780-181b041956a0" />
-</a>
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/skullbizarre)
